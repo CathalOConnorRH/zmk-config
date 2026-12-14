@@ -1,0 +1,23 @@
+#pragma once
+#include <lvgl.h>
+// Generated from resources/icons/icon_lightning.png by tools/convert_image.py
+
+// 13x14 INDEXED_1BIT — 36 bytes (28 pixel + 8 palette)
+static const uint8_t icon_lightning_data[] = {
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8, 0xF0, 0x08, 0xF0, 0x18, 0xE0, 0x38,
+    0xE0, 0x78, 0xC0, 0xF8, 0xC0, 0x18, 0xFC, 0x38, 0xFC, 0x78, 0xF8, 0xF8, 0xF9, 0xF8, 0xF3, 0xF8,
+    0xF7, 0xF8, 0xFF, 0xF8,
+};
+
+const lv_img_dsc_t icon_lightning = {
+    .header = {
+        .cf = LV_IMG_CF_INDEXED_1BIT,
+        .always_zero = 0,
+        .reserved = 0,
+        .w = 13,
+        .h = 14,
+    },
+    .data_size = sizeof(icon_lightning_data),
+    .data = icon_lightning_data,
+};
+

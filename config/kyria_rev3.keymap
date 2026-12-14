@@ -7,185 +7,192 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/rgb.h>
 
-/* Both per-key (25) and underglow (6) LEDs */
+/* Uncomment this block if using RGB
 &led_strip {
-    chain-length = <31>;
+    chain-length = <6>;
+    // chain-length = <31>; // Uncomment if using both per-key and underglow LEDs
+    // chain-length = <25>; // Uncomment if using only per-key LEDs.
 };
+ */
 
-#define DEFAULT 0
-#define RAISE 1
-#define LOWER 2
-#define NAV 3
-#define FUNC 4
+/* Layer indices — used by ZMK for &mo, &to, &tog bindings.
+ *
+ * To rename a layer on the OLED display:
+ *   Edit LAYER_NAMES_LIST in display_module/src/display_config.h.
+ *   The array index must match the number defined here.
+ *   Max ~5 characters at the current font size before the label clips.
+ *   NULL entries fall back to the raw number (e.g. "L:6").
+ *   Push to GitHub — Actions rebuilds the firmware automatically.
+ *
+ * Runtime renaming from the keyboard is planned (see PLANNED.md).
+ */
+#define WINDOWS_L 0
+#define MAC_L     1
+#define NUM_L     2
+#define MOV_L     3
+#define SYMB_L    4
+#define FUNC_L    5
+#define BLNDR_L   6
+#define CLPSTD_L  7
 
 / {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-        tri_layer {
-            if-layers = <1 2>;
-            then-layer = <4>;
+    behaviors {
+        display_toggle: display_toggle {
+            compatible = "zmk,behavior-display-toggle";
+            #binding-cells = <0>;
+        };
+
+        cycle: cycle {
+            compatible = "zmk,behavior-cycle";
+            #binding-cells = <0>;
+        };
+
+        bt_switch: bt_switch {
+            compatible = "zmk,behavior-bt-switch";
+            #binding-cells = <1>;
+            base-layers = <WINDOWS_L MAC_L>;
+        };
+
+        bt_clear: bt_clear {
+            compatible = "zmk,behavior-bt-clear";
+            #binding-cells = <0>;
+        };
+
+        skq: sticky_key_quick_release {
+            compatible = "zmk,behavior-sticky-key";
+            #binding-cells = <1>;
+            bindings = <&kp>;
+            release-after-ms = <1000>;
+            quick-release;
+            ignore-modifiers;
         };
     };
-};
-
-/ {
-    combos {
-        compatible = "zmk,combos";
-        combo_refresh {
-            timeout-ms = <50>;
-            key-positions = <16 17>;
-            bindings = <&kp F5>;
-        };
-        combo_l_arrow {
-            timeout-ms = <50>;
-            key-positions = <19 20>;
-            bindings = <&kp LEFT_ARROW>;
-        };
-        combo_u_arrow {
-            timeout-ms = <50>;
-            key-positions = <8 9>;
-            bindings = <&kp UP_ARROW>;
-        };
-        combo_d_arrow {
-            timeout-ms = <50>;
-            key-positions = <20 21>;
-            bindings = <&kp DOWN_ARROW>;
-        };
-        combo_r_arrow {
-            timeout-ms = <50>;
-            key-positions = <21 22>;
-            bindings = <&kp RIGHT_ARROW>;
-        };
-        combo_play {
-            timeout-ms = <50>;
-            key-positions = <30 31>;
-            bindings = <&kp C_PLAY_PAUSE>;
-        };
-        combo_undo {
-            timeout-ms = <50>;
-            key-positions = <25 26>;
-            bindings = <&kp LC(Z)>;
-        };
-        combo_cut {
-            timeout-ms = <50>;
-            key-positions = <26 27>;
-            bindings = <&kp LC(X)>;
-        };
-        combo_copy {
-            timeout-ms = <50>;
-            key-positions = <27 28>;
-            bindings = <&kp LC(C)>;
-        };
-        combo_paste {
-            timeout-ms = <50>;
-            key-positions = <28 29>;
-            bindings = <&kp LC(V)>;
-        };
-    };
-};
-
-/ {
 
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        default_layer_windows {
             // ---------------------------------------------------------------------------------------------------------------------------------
-            // |  ESC  |  Q  |  W  |  E   |   R   |  T   |                                            |  Y   |  U  |  I    |  O   |   P   | BSPC |
-            // |  TAB  |  A  |  S  |  D   |   F   |  G   |                                            |  H   |  J  |  K    |  L   |   ;   |   '  |
-            // |  RET* |  Z  |  X  |  C   |   V   |  B   |  C_PREV |  C_NEXT | ** |  HOME   |   END   |  N   |  M  |  ,    |  .   |   /   | RET* | *enter when tapped, shft when held
-            //                     | GUI  | R-ALT |  L2  |  RCTRL  |  SPACE  | ** |  RCTRL  |  SPACE  |  L1  | VOL | NAV layer |
+            // |  TAB/NUM_L |  Q  |  W  |  E   |     R     |      T     |                                                         |   Y   |  U  |   I    |  O  |   P   |   BSPC    |
+            // |  ESC/CTRL  |  A  |  S  |  D   |     F     |      G     |                                                         |   H   |  J  |   K    |  L  |  ; :  |    ' "    |
+            // |     Alt    |  Z  |  X  |  C   |     V     |      B     |  DEL  |   WIN+.   |------------|  ESC/CTRL |    ALT     |   N   |  M  |   ,    |  .  |  / ?  |stickyShift|
+            //                          |  OS  | Ret/MOV_L | BSPC/NUM_L | SPACE |stickySHIFT|------------| DEL/NUM_L | RET/SYMB_L | MOV_L |  OS | FUNC_L |
             bindings = <
-            &kp ESC   &kp Q &kp W &kp E &kp R &kp T                                                  &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
-            &kp TAB   &kp A &kp S &kp D &kp F &kp G                                                  &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
-            &mt LSHFT RET &kp Z &kp X &kp C &kp V &kp B &kp C_PREV &kp C_NEXT          &none &kp END &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &mt RSHFT RET
-                            &kp LGUI &kp RALT &mo LOWER &kp RCTRL &kp SPACE          &kp RCTRL &kp SPACE &mo RAISE &mt C_VOLUME_UP C_VOLUME_DOWN &tog NAV
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
-        };
-
-        raise_layer {
-            //-----------------------------------------------------------------------------------------------------------------------------------
-            // |   `   |  1   |  2   |  3   |  4   |  5   |                                         |  6   |  7   |  8   |  9   |  0   |  DEL |
-            // |  DEL  |  \   |  F2  |  <   |  >   |  F5  |                                         |  F6  |  4   |  5   |  6   |  -   |   /  |
-            // |       |  -   |  =   |  [   |  ]   |  F11 | Vol -| Vol +|      **     |      |      |  F12 |  1   |  2   |  3   |  +   |   *  |
-            //                       |      |      |      |      |      |      **     |      |      |      |  0   |      |
-            bindings = <
-            &kp GRAVE &kp NUMBER_1 &kp NUMBER_2 &kp NUMBER_3 &kp NUMBER_4 &kp NUMBER_5              &kp NUMBER_6 &kp NUMBER_7 &kp NUMBER_8 &kp NUMBER_9 &kp NUMBER_0 &kp DEL
-            &kp DEL &kp BACKSLASH &kp F2 &kp LESS_THAN &kp GREATER_THAN &kp F5                    &kp F6 &kp NUMBER_4 &kp NUMBER_5 &kp NUMBER_6 &kp MINUS &kp SLASH
-            &trans &kp MINUS &kp EQUAL &kp LEFT_BRACKET &kp RIGHT_BRACKET &kp F11 &trans &trans        &trans &trans &kp F12 &kp NUMBER_1 &kp NUMBER_2 &kp NUMBER_3 &kp PLUS &kp ASTERISK
-                                              &trans &trans &trans &trans &trans        &trans &trans &trans &kp NUMBER_0 &trans
+            &kp TAB       &kp Q &kp W &kp E    &kp R          &kp T                                                                      &kp Y     &kp U    &kp I     &kp O    &kp P    &kp BSPC
+            &mt LCTRL ESC &kp A &kp S &kp D    &kp F          &kp G                                                                      &kp H     &kp J    &kp K     &kp L    &kp SEMI &kp APOS
+            &kp LALT      &kp Z &kp X &kp C    &kp V          &kp B          &kp DEL   &kp LG(PERIOD)       &mt LCTRL ESC &kp RALT       &kp N     &kp M    &kp COMMA &kp DOT  &kp FSLH &skq RSHIFT
+                                      &kp LGUI &lt MOV_L RET  &lt NUM_L BSPC &kp SPACE &skq LSHIFT          &lt NUM_L DEL &lt SYMB_L RET &mo MOV_L &kp RGUI &mo FUNC_L 
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
-
-        lower_layer {
+        default_layer_mac {
             // ---------------------------------------------------------------------------------------------------------------------------------
-            // |   ~   |  !   |  @   |  #   |  $   |  %   |                                         |  ^   |  &   |  *   |  (   |  )   |      |
-            // |  DEL  |  F1  |  F2  |  F3  |  F4  |  F5  |                                         |  F6  |  _   |  +   |  {   |  }   |  |   |
-            // |       |  F7  |  F8  |  F9  |  F10 |  F11 | Vol -| Vol +|      **     |      |      |  F12 |  =   |  |   | HOME |  END |      |
-            //                       |      |      |      |      |      |      **     |      |      |      |      |      |
+            // |     TAB     |  Q  |  W  |    E    |     R     |      T     |                                                           |   Y   |  U   |    I   |  O  |   P   |   BSPC    |
+            // | Esc/Command |  A  |  S  |    D    |     F     |      G     |                                                           |   H   |  J   |    K   |  L  |  ; :  |    ' "    |
+            // | stickySHIFT |  Z  |  X  |    C    |     V     |      B     |  DEL  |   Globe   |------------| ESC/Command |  Option    |   N   |  M   |    ,   |  .  |  / ?  |stickyShift|
+            //                           | Control | Ret/MOV_L | BSPC/NUM_L | SPACE |   L_NUM   |------------|  DEL/NUM_L  | RET/SYMB_L | MOV_L | Ctrl | FUNC_L |
             bindings = <
-            &kp TILDE &kp EXCLAMATION &kp AT_SIGN &kp HASH &kp DOLLAR &kp PERCENT                   &kp CARET &kp AMPERSAND &kp ASTERISK &kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &trans
-            &kp DEL   &kp F1  &kp F2  &kp F3  &kp F4  &kp F5                                        &kp F6 &kp UNDERSCORE &kp PLUS &kp LEFT_BRACE &kp RIGHT_BRACE &kp PIPE
-            &trans    &kp F7  &kp F8 &kp F9 &kp F10 &kp F11 &trans &trans              &trans &trans &kp F12 &kp EQUAL &kp PIPE &kp HOME &kp END &trans
-                                             &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans
+            &kp TAB      &kp Q &kp W &kp E    &kp R          &kp T                                                                        &kp Y     &kp U     &kp I     &kp O    &kp P    &kp BSPC
+            &mt LGUI ESC &kp A &kp S &kp D    &kp F          &kp G                                                                        &kp H     &kp J     &kp K     &kp L    &kp SEMI &kp APOS
+            &kp LALT     &kp Z &kp X &kp C    &kp V          &kp B          &kp DEL   &kp GLOBE              &mt LGUI ESC  &kp RALT       &kp N     &kp M     &kp COMMA &kp DOT  &kp FSLH &skq RSHIFT
+                                     &kp LCTRL &lt MOV_L RET &lt NUM_L BSPC &kp SPACE &skq LSHIFT            &lt NUM_L DEL &lt SYMB_L RET &mo MOV_L &kp RCTRL &mo FUNC_L
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
-
-        nav_layer {
+        number_layer {
             // ---------------------------------------------------------------------------------------------------------------------------------
-            // |       |      |      |      |      |      |                                         |      |      |      |      |      |      |
-            // |       |      |      |      |      |      |                                         |      | LEFT | DOWN |  UP  | RIGHT|      |
-            // |       |      |      |      |      |      |      |      |      |  **  |      |      |      |      |      |      |      |      |
-            //                       |      |      |      |      |      |      |  **  |      |      |      |      |      |
+            // |     |  +  |  7  |  8  |    9   |   *    |                                     |   *    |  7  |  8  |  9  |  +  |     |
+            // |  =  |  0  |  4  |  5  |    6   |   .    |                                     |   .    |  4  |  5  |  6  |  0  |  =  |
+            // |     |  -  |  1  |  2  |    3   |   /    |     |      |------|        |        |   /    |  1  |  2  |  3  |  -  |     |
+            //                   |     | FUNC_L | FUNC_L | RET |      |------| FUNC_L | FUNC_L | FUNC_L |     |     |
             bindings = <
-            &trans &trans &trans &trans &trans &trans                                                 &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans                                 &trans &kp LEFT_ARROW &kp DOWN_ARROW &kp UP_ARROW &kp RIGHT_ARROW &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans &trans &trans
-                                 &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans
+            &trans    &kp KP_PLUS  &kp KP_N7 &kp KP_N8 &kp KP_N9 &kp KP_MULTIPLY                                             &kp KP_MULTIPLY &kp KP_N7 &kp KP_N8 &kp KP_N9 &kp KP_PLUS  &trans
+            &kp EQUAL &kp KP_N0    &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_DOT                                                  &kp KP_DOT      &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_N0    &kp EQUAL
+            &mo FUNC_L &kp KP_MINUS &kp KP_N1 &kp KP_N2 &kp KP_N3 &kp KP_DIVIDE &trans   &trans        &trans     &trans     &kp KP_DIVIDE   &kp KP_N1 &kp KP_N2 &kp KP_N3 &kp KP_MINUS &trans
+                                             &trans    &mo FUNC_L &mo FUNC_L    &trans   &trans        &mo FUNC_L &mo FUNC_L &mo FUNC_L     &trans    &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
+        movement_layer {
+            // ---------------------------------------------------------------------------------------------------------------------------------
+            // |        |   ♪ NEXT   |  HOME  |   ↑   | PG UP | VOL + |                                       | VOL + | PG UP |   ↑   |  HOME |   ♪ NEXT   |      |
+            // |        |   ♪ PREV   |    ←   |   ↓   |   →   | VOL - |                                       | VOL - |   ←   |   ↓   |   →   |   ♪ PREV   |      |
+            // | FUNC_L | Play/Pause |  END   |       | PG DN |  MUTE |      |      |-------|        |        |  MUTE | PG DN |       |  END  | Play/Pause |      |
+            //                                |       |       |       |      |      |-------| FUNC_L | FUNC_L |       |       |       |       | 
+            bindings = <
+            &trans     &kp C_NEXT        &kp HOME   &kp UP    &kp PG_UP  &kp C_VOL_UP                                                   &kp C_VOL_UP &kp PG_UP  &kp UP     &kp HOME   &kp C_NEXT        &trans
+            &trans     &kp C_PREV        &kp LEFT   &kp DOWN  &kp RIGHT  &kp C_VOL_DN                                                   &kp C_VOL_DN &kp LEFT   &kp DOWN   &kp RIGHT  &kp C_PREV        &trans
+            &trans     &kp C_PLAY_PAUSE  &kp END    &trans    &kp PG_DN  &kp C_MUTE     &trans &trans             &trans     &trans     &kp C_MUTE   &kp PG_DN  &trans     &kp END    &kp C_PLAY_PAUSE  &trans
+                                                    &trans    &trans     &mo FUNC_L     &trans &trans             &mo FUNC_L &mo FUNC_L &trans       &trans     &trans 
+            >;
 
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+        special_character_layer {
+            // ---------------------------------------------------------------------------------------------------------------------------------
+            // |      |  <   |  {   |  [   |    (   |   /    |                                         |  \   |  )   |  ]   |  }   |  >   |      |
+            // |      |  `   |  ~   |  \   |    |   |   ;    |                                         |  :   |  -   |  _   |  =   |  +   |      |
+            // |      |  !   |  @   |  #   |    $   |   %    |      |      |---|        |      |        |  ^   |  &   |  *   |  (   |  )   |      |
+            //                      |      | FUNC_L | FUNC_L |      |      |---| FUNC_L |      | FUNC_L |      |      |      |
+            bindings = <
+            &trans  &kp LT    &kp LBRC  &kp LBKT &kp LPAR  &kp FSLH                                           &kp BSLH  &kp RPAR  &kp RBKT  &kp RBRC  &kp GT   &trans
+            &trans  &kp GRAVE &kp TILDE &kp BSLH &kp PIPE  &kp SEMI                                           &kp COLON &kp MINUS &kp UNDER &kp EQUAL &kp PLUS &trans
+            &trans  &kp EXCL  &kp AT    &kp HASH &kp DLLR   &kp PRCNT  &trans &trans        &trans     &trans &kp CARET &kp AMPS  &kp ASTRK &kp LPAR  &kp RPAR &trans
+                                        &trans   &mo FUNC_L &mo FUNC_L &trans &trans        &mo FUNC_L &trans &mo FUNC_L &trans    &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+        
         function_layer {
             // ---------------------------------------------------------------------------------------------------------------------------------
-            // | BT_CLR|      |      |BTSEL0|BTSEL1|BTSEL2|                                       |      |      |      |      |      |      |
-            // |       |      |      |BTSEL3|BTSEL4|      |                                       |      |      |      |      |      |      |
-            // |       |      |      |      |      |      |      |      |      | ** |      |      |      |      |      |      | CAPS |      |
-            //                       |      |      |      |      |      |      | ** |      |      |      |      |      |
+            // |       |  F1  |   F2   |   F3   |    F4   |   F5   |                                                 |  F6  |   F7    |  F8  |   F9  | F10  | F11  |
+            // |       |bt_clr| BT_PRV | BT_NXT | MAC_TOG |   Z    |                                                 |  Z   |         |      |       |      | F12  | (bt_clear/bt_switch: disconnect all hosts + restore saved OS layer)
+            // |       |INSERT| NUMLCK | PSCRN  | D_cycle |  DISP  |      |      |                    |      |       | DISP | D_cycle |      |       |      | CAPS |
+            //                         |        |         |        |      | CAPS |                    |      |       |      |         |      |
             bindings = <
-            &bt BT_CLR &trans &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2                        &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                              &rgb_ug RGB_TOG &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_BRD &trans &trans
-            &trans &trans &trans &trans &trans &trans &trans &trans                  &trans &trans &trans &trans &trans &trans &kp CAPSLOCK &trans
-                                            &trans &trans &trans &trans &trans       &trans &trans &trans &trans &trans
+            &trans &kp F1     &kp F2      &kp F3      &kp F4      &kp F5                                                       &kp F6           &kp F7      &kp F8 &kp F9 &kp F10  &kp F11
+            &trans &bt_clear  &bt_switch 1  &bt_switch 0  &tog MAC_L  &kp Z                                                        &kp Z            &trans      &trans &trans &trans   &kp F12
+            &trans &kp INSERT &kp KP_NUM  &kp PSCRN   &cycle      &display_toggle &trans &trans               &trans   &trans  &display_toggle  &cycle      &trans &trans &trans   &kp CAPS 
+                                          &trans      &trans      &trans          &trans &kp CAPS             &trans   &trans  &trans           &trans      &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+        blender_layer {
+            // ---------------------------------------------------------------------------------------------------------------------------------
+            // |       |       |       |       |       |       |                                                    |       |       |       |       |       |       |
+            // |       |       |       |       |       |       |                                                    |       |       |       |       |       |       |
+            // |       |       |       |       |       |       |       |       |--------------------|       |       |       |       |       |       |       |       |
+            //                         |       |       |       |       |       |--------------------|       |       |       |       |       |       |
+            bindings = <
+            &trans &trans &trans &trans &trans &trans                                                             &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans                                                             &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans                                 &trans &trans &trans &trans &trans &trans &trans &trans
+                                 &trans &trans &trans &trans &trans                                 &trans &trans &trans &trans &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+        };
+        clipstudio_layer {
+            // ---------------------------------------------------------------------------------------------------------------------------------
+            // |       |       |       |       |       |       |                                                    |       |       |       |       |       |       |
+            // |       |       |       |       |       |       |                                                    |       |       |       |       |       |       |
+            // |       |       |       |       |       |       |       |       |--------------------|       |       |       |       |       |       |       |       |
+            //                         |       |       |       |       |       |--------------------|       |       |       |       |       |       |
+            bindings = <
+            &trans &trans &trans &trans &trans &trans                                                             &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans                                                             &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans &trans &trans                                 &trans &trans &trans &trans &trans &trans &trans &trans
+                                 &trans &trans &trans &trans &trans                                 &trans &trans &trans &trans &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
         };
 
-        // This was the default layer that came with the kb
-        // function_layer {
-        //     // ---------------------------------------------------------------------------------------------------------------------------------
-        //     // | BT_CLR|      |      |BTSEL0|BTSEL1|BTSEL2|                                       |      |      |      |      |      |      |
-        //     // |       |      |      |BTSEL3|BTSEL4|      |                                       |      |      |      |      |      |      |
-        //     // |       |      |      |      |      |      |      |      |      | ** |      |      |      |      |      |      |      |      |
-        //     //                       |      |      |      |      |      |      | ** |      |      |      |      |      |
-        //     bindings = <
-        //     &bt BT_CLR &trans &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2              &trans &trans &trans &trans &trans &trans
-        //     &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                    &trans &trans &trans &trans &trans &trans
-        //     &trans &trans &trans &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans &trans &trans &trans
-        //                          &trans &trans &trans &trans &trans        &trans &trans &trans &trans &trans
-        //     >;
-
-        //     sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
-        // };
     };
 };

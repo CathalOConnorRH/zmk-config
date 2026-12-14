@@ -3,9 +3,4 @@ on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
-    with:
-      board: nice_nano//zmk
-      shield: >-
-        kyria_rev3_left,
-        kyria_rev3_right
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3

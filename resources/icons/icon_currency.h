@@ -1,0 +1,23 @@
+#pragma once
+#include <lvgl.h>
+// Generated from resources/icons/icon_currency.png by tools/convert_image.py
+
+// 13x14 INDEXED_1BIT — 36 bytes (28 pixel + 8 palette)
+static const uint8_t icon_currency_data[] = {
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8, 0xF0, 0x78, 0xEF, 0xB8, 0xDA, 0xD8,
+    0xBA, 0xE8, 0xAF, 0xA8, 0xAF, 0xA8, 0xB8, 0xE8, 0xB0, 0x68, 0xB0, 0x68, 0xDA, 0xD8, 0xEF, 0xB8,
+    0xF0, 0x78, 0xFF, 0xF8,
+};
+
+const lv_img_dsc_t icon_currency = {
+    .header = {
+        .cf = LV_IMG_CF_INDEXED_1BIT,
+        .always_zero = 0,
+        .reserved = 0,
+        .w = 13,
+        .h = 14,
+    },
+    .data_size = sizeof(icon_currency_data),
+    .data = icon_currency_data,
+};
+

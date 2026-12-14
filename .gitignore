@@ -1,2 +1,13 @@
-.DS_Store
+
+.zmk/
+scratch.md
+STATUS.md
+PLANNED.md
+zmk-config-Session-History.md
+config_backup
+*.docx
+.claude/
+CLAUDE.md
+PLANNED.md*.DS_Store
 nohup.out
+__pycache__/

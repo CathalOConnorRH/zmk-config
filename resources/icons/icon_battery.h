@@ -1,0 +1,23 @@
+#pragma once
+#include <lvgl.h>
+// Generated from resources/icons/icon_battery.png by tools/convert_image.py
+
+// 13x14 INDEXED_1BIT — 36 bytes (28 pixel + 8 palette)
+static const uint8_t icon_battery_data[] = {
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8, 0xF8, 0xF8, 0xF8, 0xF8, 0xE0, 0x38,
+    0xEF, 0xB8, 0xEF, 0xB8, 0xEE, 0xB8, 0xEC, 0xB8, 0xE8, 0xB8, 0xE8, 0xB8, 0xE8, 0xB8, 0xEF, 0xB8,
+    0xE0, 0x38, 0xFF, 0xF8,
+};
+
+const lv_img_dsc_t icon_battery = {
+    .header = {
+        .cf = LV_IMG_CF_INDEXED_1BIT,
+        .always_zero = 0,
+        .reserved = 0,
+        .w = 13,
+        .h = 14,
+    },
+    .data_size = sizeof(icon_battery_data),
+    .data = icon_battery_data,
+};
+

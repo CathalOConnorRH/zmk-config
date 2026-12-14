@@ -1,0 +1,22 @@
+#pragma once
+#include <lvgl.h>
+// Generated from resources/icons/icon_bt_broken.png by tools/convert_image.py
+
+// 13x14 INDEXED_1BIT — 36 bytes (28 pixel + 8 palette)
+static const uint8_t icon_bt_broken_data[] = {
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8, 0xF8, 0x78, 0x98, 0x18, 0x89, 0x88,
+    0xC5, 0x88, 0xE2, 0x18, 0xF1, 0x38, 0xF8, 0x98, 0xE4, 0x48, 0xC2, 0x28, 0xC9, 0x18, 0x98, 0x88,
+    0xB8, 0x48, 0xFF, 0xF8,
+};
+
+const lv_img_dsc_t icon_bt_broken = {
+    .header = {
+        .cf = LV_IMG_CF_INDEXED_1BIT,
+        .always_zero = 0,
+        .reserved = 0,
+        .w = 13,
+        .h = 14,
+    },
+    .data_size = sizeof(icon_bt_broken_data),
+    .data = icon_bt_broken_data,
+};

@@ -1,0 +1,23 @@
+#pragma once
+#include <lvgl.h>
+// Generated from resources/icons/icon_link.png by tools/convert_image.py
+
+// 13x14 INDEXED_1BIT — 36 bytes (28 pixel + 8 palette)
+static const uint8_t icon_link_data[] = {
+    0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8, 0xFE, 0x18, 0xFC, 0x08, 0xFC, 0xC8,
+    0xFF, 0xC8, 0xF0, 0x88, 0xE3, 0x18, 0xC6, 0x38, 0x88, 0x78, 0x9F, 0xF8, 0x98, 0xF8, 0x81, 0xF8,
+    0xC3, 0xF8, 0xFF, 0xF8,
+};
+
+const lv_img_dsc_t icon_link = {
+    .header = {
+        .cf = LV_IMG_CF_INDEXED_1BIT,
+        .always_zero = 0,
+        .reserved = 0,
+        .w = 13,
+        .h = 14,
+    },
+    .data_size = sizeof(icon_link_data),
+    .data = icon_link_data,
+};
+
