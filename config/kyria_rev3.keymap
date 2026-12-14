@@ -7,6 +7,12 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/rgb.h>
+
+/* Both per-key (25) and underglow (6) LEDs */
+&led_strip {
+    chain-length = <31>;
+};
 
 #define DEFAULT 0
 #define RAISE 1
@@ -157,7 +163,7 @@
             //                       |      |      |      |      |      |      | ** |      |      |      |      |      |
             bindings = <
             &bt BT_CLR &trans &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2                        &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                              &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                              &rgb_ug RGB_TOG &rgb_ug RGB_EFF &rgb_ug RGB_BRI &rgb_ug RGB_BRD &trans &trans
             &trans &trans &trans &trans &trans &trans &trans &trans                  &trans &trans &trans &trans &trans &trans &kp CAPSLOCK &trans
                                             &trans &trans &trans &trans &trans       &trans &trans &trans &trans &trans
             >;
