@@ -247,4 +247,4 @@ All art assets (icons, sprites, and other original graphics in `resources/`) are
 - **[ZMK Firmware](https://zmk.dev)** — the wireless keyboard firmware this config runs on. ZMK is MIT licensed; see their repository for full copyright and license details.
 - **[BadComic font](https://www.dafont.com/bad-comic.font)** — display font used on the OLEDs, distributed under the SIL Open Font License (OFL).
 - **[Splitkb Kyria rev3](https://splitkb.com/kyria)** — the keyboard hardware this config targets.
-- **Claude Code (Anthropic)** — assisted with implementation of the custom display module, typing stats, asset tooling, and documentation under directed oversight. All design decisions, requirements, and hardware validation are by the author.
+- **Claude Code (Anthropic)** — assisted with implementation of the custom display module, typing stats, asset tooling, and documentation under directed oversight. All design decisions, requirements, and hardware validation are by the author.--44

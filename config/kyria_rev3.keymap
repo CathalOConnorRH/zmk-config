@@ -157,7 +157,7 @@
             //                         |        |         |        |      | CAPS |                    |      |       |      |         |      |
             bindings = <
             &trans &kp F1     &kp F2      &kp F3      &kp F4      &kp F5                                                       &kp F6           &kp F7      &kp F8 &kp F9 &kp F10  &kp F11
-            &out OUT_BLE &bt_clear  &bt_switch 1  &bt_switch 0  &tog MAC_L  &kp Z                                                        &kp Z            &trans      &trans &trans &trans   &kp F12
+            &out OUT_BLE &bt_clear  &bt_switch 1  &bt_switch 0  &tog MAC_L  &kp Z                                                        &kp Z            &studio_unlock &trans &trans &trans   &kp F12
             &trans &kp INSERT &kp KP_NUM  &kp PSCRN   &cycle      &display_toggle &trans &trans               &trans   &trans  &display_toggle  &cycle      &trans &trans &trans   &kp CAPS 
                                           &trans      &trans      &trans          &trans &kp CAPS             &trans   &trans  &trans           &trans      &trans
             >;
